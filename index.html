@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Información de Pago</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --main-bg: #f5f7fa;
+      --container-bg: #fff;
+      --primary: #0072ce;
+      --copied: #6c757d;
+      --text: #232323;
+      --footer: #777;
+      /* Modo oscuro */
+      --main-bg-dark: #15191c;
+      --container-bg-dark: #23262b;
+      --text-dark: #f1f1f1;
+      --footer-dark: #bbb;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: var(--main-bg);
+      color: var(--text);
+      text-align: center;
+      transition: background .2s, color .2s;
+    }
+
+    /* Banner */
+    .banner {
+      margin-top: 0;
+    }
+    .banner img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .banner {
+        margin-top: 18px;
+      }
+      .banner img {
+        max-height: none;
+        object-fit: contain;
+      }
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 30px auto;
+      background: var(--container-bg);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      text-align: left;
+      transition: background .2s;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .datos {
+      white-space: pre-line;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      user-select: text;
+    }
+
+    /* Botón */
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: bold;
+      position: relative;
+      outline: none;
+    }
+    button.copiado {
+      background: var(--copied);
+    }
+
+    /* Icono */
+    .icon {
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+      width: 1em;
+      height: 1em;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: var(--footer);
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* Modo oscuro automático si el usuario lo prefiere */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: var(--main-bg-dark);
+        color: var(--text-dark);
+      }
+      .container {
+        background: var(--container-bg-dark);
+      }
+      .footer {
+        color: var(--footer-dark);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="banner">
+    <img src="https://i.imgur.com/jGA3NmV.jpeg" alt="Banner">
+  </div>
+
+  <div class="container">
+    <h2>Datos de transferencia</h2>
+
+    <div class="datos" id="datos">
+JAVIER ANDRES GONZALEZ VEGA
+21.043.910-2
+Bci / Banco Crédito e Inversiones
+Cuenta Vista
+777021043910
+javiergonzalez.vsp@gmail.com
+    </div>
+
+    <button id="btn" onclick="copiarDatos()" aria-live="polite">
+      <span id="icon" class="icon" aria-hidden="true">
+        <!-- Icono de copiar -->
+        <svg id="svg-copy" viewBox="0 0 20 20" fill="white" width="18" height="18"><path d="M8 2a2 2 0 0 0-2 2v2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h1a2 2 0 0 0 2-2V6.5L14.5 2zm7 13a1 1 0 0 1-1 1h-1v-2a2 2 0 0 0-2-2H7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4v2a2 2 0 0 0 2 2h2z"/></svg>
+      </span>
+      <span id="btn-text">Copiar datos</span>
+    </button>
+
+    <div class="footer">
+      Verifica siempre los datos antes de realizar la transferencia.
+    </div>
+  </div>
+
+  <script>
+    function mostrarCopiado(btn) {
+      // Icono check
+      const iconSpan = document.getElementById("icon");
+      iconSpan.innerHTML = `
+        <svg id="svg-check" viewBox="0 0 20 20" fill="white" width="18" height="18">
+          <path d="M16.704 7.22a1 1 0 0 1 0 1.414l-6.364 6.364a1 1 0 0 1-1.415 0l-3.182-3.182a1 1 0 1 1 1.415-1.415l2.475 2.475 5.657-5.657a1 1 0 0 1 1.414 0z"/>
+        </svg>
+      `;
+      document.getElementById("btn-text").innerText = "Copiado";
+      btn.classList.add("copiado");
+      setTimeout(() => {
+        iconSpan.innerHTML = `
+          <svg id="svg-copy" viewBox="0 0 20 20" fill="white" width="18" height="18"><path d="M8 2a2 2 0 0 0-2 2v2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h1a2 2 0 0 0 2-2V6.5L14.5 2zm7 13a1 1 0 0 1-1 1h-1v-2a2 2 0 0 0-2-2H7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4v2a2 2 0 0 0 2 2h2z"/></svg>
+        `;
+        document.getElementById("btn-text").innerText = "Copiar datos";
+        btn.classList.remove("copiado");
+      }, 2000);
+    }
+
+    function copiarDatos() {
+      const texto = document.getElementById("datos").innerText.trim();
+      const btn = document.getElementById("btn");
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(() => {
+          mostrarCopiado(btn);
+        });
+      } else {
+        //
